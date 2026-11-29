@@ -1,23 +1,38 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ProjectService } from '../../services/project.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-navbar',
+  standalone: true,
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss']
+  styleUrl: './navbar.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarComponent {
-  // Add any logic or properties if needed
-  showDropdownOne = false;
-  showDropdownTwo = false;
+  readonly mobileOpen = signal(false);
+  readonly openMenu = signal<'projects' | 'fun-stuff' | null>(null);
 
-  constructor() {
-    console.log('NavbarComponent created');
+  readonly projects = this.projectService.getProjectsByCategory('project');
+  readonly funStuff = this.projectService.getProjectsByCategory('fun-stuff');
+
+  constructor(
+    private readonly projectService: ProjectService,
+    readonly theme: ThemeService
+  ) {}
+
+  toggleMobile(): void {
+    this.mobileOpen.set(!this.mobileOpen());
   }
 
-  toggleDropdownOne() {
-    this.showDropdownOne = !this.showDropdownOne;
+  closeMobile(): void {
+    this.mobileOpen.set(false);
+    this.openMenu.set(null);
   }
-  toggleDropdownTwo() {
-    this.showDropdownTwo = !this.showDropdownTwo;
+
+  toggleMenu(menu: 'projects' | 'fun-stuff'): void {
+    this.openMenu.set(this.openMenu() === menu ? null : menu);
   }
 }

@@ -1,0 +1,57 @@
+@if (project(); as project) {
+  <article class="project-detail">
+    <a class="back-link" [routerLink]="backLink()">&larr; Back</a>
+
+    <header class="project-header">
+      <h1>{{ project.title }}</h1>
+      <p class="tagline">{{ project.tagline }}</p>
+    </header>
+
+    @if (project.images && project.images.length) {
+      <div class="carousel" role="region" aria-label="Project screenshots">
+        <div class="carousel-viewport">
+          <img [src]="project.images[activeSlide()]" alt="{{ project.title }} screenshot" />
+        </div>
+        @if (project.images.length > 1) {
+          <button class="carousel-nav prev" type="button" (click)="prev(project.images)" aria-label="Previous image">&#8249;</button>
+          <button class="carousel-nav next" type="button" (click)="next(project.images)" aria-label="Next image">&#8250;</button>
+          <div class="carousel-dots">
+            @for (image of project.images; track image; let i = $index) {
+              <button
+                type="button"
+                class="dot"
+                [class.active]="i === activeSlide()"
+                (click)="goTo(i)"
+                [attr.aria-label]="'Show image ' + (i + 1)"
+              ></button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @if (project.technologies?.length) {
+      <section class="technologies-section">
+        <h2>Technologies</h2>
+        <ul class="tag-list">
+          @for (tech of project.technologies; track tech) {
+            <li class="tag">{{ tech }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    <p class="project-description">{{ project.description }}</p>
+
+    <div class="project-links">
+      @if (project.url) {
+        <a class="btn btn-primary" [href]="project.url" target="_blank" rel="noopener">View it live &rarr;</a>
+      }
+      @if (project.repo) {
+        <a class="btn btn-secondary" [href]="project.repo" target="_blank" rel="noopener">Source on GitHub &rarr;</a>
+      }
+    </div>
+  </article>
+} @else {
+  <p class="not-found">Hmm, that project doesn't exist. <a routerLink="/">Go home</a>.</p>
+}

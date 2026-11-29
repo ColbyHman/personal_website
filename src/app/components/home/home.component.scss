@@ -1,72 +1,178 @@
+.hero {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3rem;
+  text-align: left;
+  overflow: hidden;
+}
 
-body {
-    font-family: 'Arial', sans-serif;
+.hero-blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+}
+
+.blob-1 {
+  width: 320px;
+  height: 320px;
+  top: -140px;
+  left: -80px;
+  background: var(--color-accent);
+}
+
+.blob-2 {
+  width: 260px;
+  height: 260px;
+  top: -60px;
+  right: -100px;
+  background: var(--color-accent-2);
+}
+
+.eyebrow {
+  position: relative;
+  color: var(--color-accent-2);
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+}
+
+.hero h1 {
+  position: relative;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  position: relative;
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  margin: 0 0 1.2rem;
+}
+
+.hero-copy {
+  position: relative;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: 0 0 1.8rem;
+}
+
+.hero-actions {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.projects-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 0 0 1.2rem;
+    position: relative;
+    display: inline-block;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 36px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--gradient-brand);
+    }
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  position: relative;
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.3rem 1.3rem;
+  text-decoration: none;
+  color: var(--color-text);
+  overflow: hidden;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  p {
     margin: 0;
-    padding: 0;
-    background-color:#FCECC9;
-  }
-  
-  header {
-    background-color: #445098;
-    color: #fff;
-    text-align: center;
-    padding: 20px;
-    box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.75);
-    -webkit-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.75);
-  }
-  
-  h1 {
-    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
-  h2, h3 {
-    color: #8d9ec6;
-  }
-  
-  .about-me, .projects {
-    max-width: 75%;
-    margin: 25px auto;
-    display: flex;
-    justify-content: center;
-    color: #18181E;
-    a {
-      color: #4062BB;
-    }
-  }
-  mat-card {
-    background-color: #fff;
-    width: 75%;
-    padding: 25px;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
+    box-shadow: 0 12px 28px -8px rgba(124, 156, 255, 0.35);
   }
 
-  @media screen and (max-width: 600px) {
-    .about-me, .projects {
-      display: flex;
-      justify-content: center;
-      text-align: center;
-      color: #18181E;
-      a {
-        color: #4062BB;
-      }
-    }
-    mat-card {
-      background-color: #fff;
-      width: 100%;
-      text-align: center;
-    }
+  &.fun:hover {
+    box-shadow: 0 12px 28px -8px rgba(255, 107, 203, 0.35);
   }
-  
-  footer {
-    background-color: #453D34;
-    color: #fff;
-    text-align: center;
-    padding: 10px;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+}
 
-    a {
-      color: #fff;
-    }
+.card-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-brand);
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+
+  span {
+    font-size: 0.72rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-weight: 600;
   }
+
+  .tag-c0 {
+    background: rgba(124, 156, 255, 0.14);
+    color: var(--color-accent);
+  }
+
+  .tag-c1 {
+    background: rgba(255, 107, 203, 0.14);
+    color: var(--color-accent-2);
+  }
+
+  .tag-c2 {
+    background: rgba(53, 224, 198, 0.14);
+    color: var(--color-accent-3);
+  }
+}

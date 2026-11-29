@@ -1,44 +1,75 @@
 <!-- about-page.component.html -->
 
-<div class="about-section">
-    <div>
-      <img class="mobile-picture" src="assets/images/me.webp" alt="Colby's Image">
+<div class="about-page">
+  <section class="about-intro">
+    <img class="profile-image" src="assets/images/me.webp" alt="Colby's headshot" />
+    <div class="intro-copy">
+      <h1>About Me</h1>
+      <p>
+        Hi, I'm Colby, a software engineer with a knack for solving problems through code. My
+        coding journey began with a web-based DIY garage door opener, a solution born out
+        of necessity when my garage fob went missing.
+      </p>
+      <p>
+        I spent over three years at ConnectiveRx as a software engineer before joining Prudential
+        Financial, where I was promoted to Senior Software Engineer, DevOps in July 2026. My
+        education at Moravian University, where I earned a B.S. in Computer Science, exposed me
+        to artificial intelligence, computer graphics, and DevOps.
+      </p>
+      <p>
+        Outside of programming, I'm usually playing guitar or bass across genres from the Beatles
+        to Slipknot, 3D printing something I didn't need, or tinkering with small electronics and
+        my homelab.
+      </p>
     </div>
-    <div class="content">
-        <h2>About Me</h2>
-        <p>
-          Hi, I'm Colby, a dedicated software engineer with a knack for problem-solving through code. My coding journey began with a web-based DIY garage door opener project, a solution born out of necessity when my garage fob went missing.
-        </p>
-        <p>
-          I was a part of ConnectiveRx for over three years, contributing my skills as a software engineer before landing a position with Prudential Financial. My educational journey at Moravian University, where I earned a Bachelor of Science in Computer Science, exposed me to diverse areas such as artificial intelligence, computer graphics, and DevOps.
-        </p>
-        <p>
-          Outside the realm of programming, you'll find me immersed in music, playing guitar and bass guitar across genres from Beatles to Slipknot. I'm equally passionate about 3D Printing and tinkering with small electronics.
-        </p>
-      </div>
-    <img class="profile-image" src="assets/images/me.webp" alt="Colby's Image">
-  </div>
+  </section>
 
-  <div class="skills-section">
+  <section class="skills-section">
     <h2>Skills</h2>
-    <ul>
-      <li>Programming Languages: Python | JavaScript/Typescript | Java | C# | HTML/CSS | PHP</li>
-      <li>Web Development: Angular | React | NodeJS | Vue.JS</li>
-      <li>Database: PostgreSQL | MongoDB | DynamoDB</li>
-      <li>Virtualization: Docker | Vagrant | Kubernetes</li>
-      <li>Cloud Technologies: AWS | Azure DevOps</li>
-    </ul>
-  </div>
-  
-  <div class="experience-section">
+    <div class="skill-groups">
+      @for (group of skillGroups; track group.label) {
+        <div class="skill-group">
+          <h3>{{ group.label }}</h3>
+          <ul class="tag-list">
+            @for (skill of group.skills; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="experience-section">
     <h2>Work Experience</h2>
-    <p>
-      Prudential Financial - DevOps Software Engineer (September 2024-Present)
-    </p>
-    <p>
-      ConnectiveRx - Software Engineer (May 2021-August 2024)
-    </p>
-    <p>
-      Grace United Methodist Church - Technical Director (March 2024-Present)
-    </p>
-  </div>
+    <ol class="timeline">
+      @for (job of experience; track job.role + job.period) {
+        <li>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-role">{{ job.role }}</p>
+            <p class="timeline-org">{{ job.org }}</p>
+            <p class="timeline-period">{{ job.period }}</p>
+            @if (job.note) {
+              <p class="timeline-note">{{ job.note }}</p>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+
+    <h2 class="side-heading">Also Currently</h2>
+    <ol class="timeline">
+      @for (job of sideRoles; track job.role) {
+        <li>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <p class="timeline-role">{{ job.role }}</p>
+            <p class="timeline-org">{{ job.org }}</p>
+            <p class="timeline-period">{{ job.period }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+</div>
