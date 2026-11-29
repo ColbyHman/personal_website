@@ -1,51 +1,46 @@
-<header>
-    <h1>Colby Hillman</h1>
-    <p>Full Stack Developer | Continuous Learner | Maker</p>
-</header>
-  
-  <section class="about-me">
-  <mat-card>
-      <mat-card-title>
-        <h2>About Me</h2>
-      </mat-card-title>
-      <mat-card-content>
-        <p>Hello! I'm Colby, a passionate software engineer with expertise in web development. I enjoy building innovative and user-friendly applications that solve real-world problems. There is always a project I'm actively working on or a technology I'm learning to further my growth!</p>
-      </mat-card-content>
-    </mat-card>
-  </section>
-  
-  <section class="projects">
-  <mat-card>
-      <mat-card-title>
-        <h2>My Favorite Projects</h2>
-      </mat-card-title>
-      <mat-card-content>
-      <p>Explore some of my recent projects that showcase my technical skills and creativity. From web applications to software solutions, each project reflects my dedication to quality and efficiency.</p>
-      <p>Please note that I am currently working on this site. Pardon the appearance while I work on this in my free time.</p>
-        <div>
-          <h3>mindfl</h3>
-          <p>An Emotion Journal that helps you track your moods!</p>
-          <a routerLink="/projects/mindfl">View Project</a>
-        </div>
-        <br/>
-        <div>
-          <h3>Canvas to Calendar</h3>
-          <p>A Lambda Function to import Canvas LMS Assignments into Google Calendar</p>
-          <a routerLink="/projects/canvas-to-calendar">View Project</a>
-        </div>
-        <br/>
-        <div>
-          <h3>YouTube Notify Discord Bot</h3>
-          <p>A Discord Bot to keep your community updated on your favorite creators!</p>
-          <a routerLink="/projects/youtube-notify">View Project</a>
-        </div>
-        <br/>
-        <div>
-          <h3>Dungeons & Dragons Quick Reference</h3>
-          <p>A fork of an existing project to make it more modern</p>
-          <a routerLink="/projects/dnd-5e">View Project</a>
-        </div>
-      </mat-card-content>
-    </mat-card>
-    <br/>
-  </section>
+<section class="hero">
+  <p class="eyebrow">Hi, I'm</p>
+  <h1>Colby Hillman</h1>
+  <p class="subtitle">Senior Software Engineer, DevOps &middot; Builder of self-hosted things</p>
+  <p class="hero-copy">
+    I'm a software engineer who likes owning the full stack &mdash; from the UI down to the box it
+    runs on. Most of what I build these days is local-first and self-hosted: small Go services,
+    homelab infrastructure, and the occasional side project that scratches an itch.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" routerLink="/about">More about me &rarr;</a>
+    <a class="btn btn-secondary" href="https://github.com/ColbyHman" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-secondary" href="https://linkedin.com/in/hillman-colby3521/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</section>
+
+<section class="projects-section">
+  <h2>Projects</h2>
+  <div class="card-grid">
+    @for (project of projects; track project.id) {
+      <a class="project-card" [routerLink]="['/projects', project.id]">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.tagline }}</p>
+        @if (project.technologies?.length) {
+          <div class="card-tags">
+            @for (tech of project.technologies!.slice(0, 3); track tech) {
+              <span>{{ tech }}</span>
+            }
+          </div>
+        }
+      </a>
+    }
+  </div>
+</section>
+
+<section class="projects-section">
+  <h2>Fun Stuff</h2>
+  <div class="card-grid">
+    @for (project of funStuff; track project.id) {
+      <a class="project-card" [routerLink]="['/fun-stuff', project.id]">
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.tagline }}</p>
+      </a>
+    }
+  </div>
+</section>

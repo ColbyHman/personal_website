@@ -1,72 +1,97 @@
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4.5rem 1.5rem 3rem;
+  text-align: left;
+}
 
-body {
-    font-family: 'Arial', sans-serif;
+.eyebrow {
+  color: var(--color-accent);
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  font-size: 0.95rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  margin: 0 0 1.2rem;
+}
+
+.hero-copy {
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: 0 0 1.8rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.projects-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 0 0 1.2rem;
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.3rem;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+
+  h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  p {
     margin: 0;
-    padding: 0;
-    background-color:#FCECC9;
-  }
-  
-  header {
-    background-color: #445098;
-    color: #fff;
-    text-align: center;
-    padding: 20px;
-    box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.75);
-    -webkit-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.75);
-    -moz-box-shadow: 1px 1px 6px 0px rgba(0,0,0,0.75);
-  }
-  
-  h1 {
-    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
   }
 
-  h2, h3 {
-    color: #8d9ec6;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-accent);
   }
-  
-  .about-me, .projects {
-    max-width: 75%;
-    margin: 25px auto;
-    display: flex;
-    justify-content: center;
-    color: #18181E;
-    a {
-      color: #4062BB;
-    }
-  }
-  mat-card {
-    background-color: #fff;
-    width: 75%;
-    padding: 25px;
-  }
+}
 
-  @media screen and (max-width: 600px) {
-    .about-me, .projects {
-      display: flex;
-      justify-content: center;
-      text-align: center;
-      color: #18181E;
-      a {
-        color: #4062BB;
-      }
-    }
-    mat-card {
-      background-color: #fff;
-      width: 100%;
-      text-align: center;
-    }
-  }
-  
-  footer {
-    background-color: #453D34;
-    color: #fff;
-    text-align: center;
-    padding: 10px;
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
 
-    a {
-      color: #fff;
-    }
+  span {
+    font-size: 0.72rem;
+    background: var(--color-bg-hover);
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    color: var(--color-muted);
   }
+}
