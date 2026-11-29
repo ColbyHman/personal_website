@@ -71,7 +71,7 @@
   transition: background 0.15s ease;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.7);
+    background: var(--gradient-brand);
   }
 
   &.prev {
@@ -102,7 +102,7 @@
     padding: 0;
 
     &.active {
-      background: #fff;
+      background: var(--gradient-brand);
     }
   }
 }
@@ -136,6 +136,10 @@
   font-size: 0.85rem;
   color: var(--color-text);
 }
+
+.tag:nth-child(3n + 1) { border-color: rgba(124, 156, 255, 0.4); color: var(--color-accent); }
+.tag:nth-child(3n + 2) { border-color: rgba(255, 107, 203, 0.4); color: var(--color-accent-2); }
+.tag:nth-child(3n + 3) { border-color: rgba(53, 224, 198, 0.4); color: var(--color-accent-3); }
 
 .project-description {
   line-height: 1.7;

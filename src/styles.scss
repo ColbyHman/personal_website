@@ -14,17 +14,25 @@
   --color-text: #e6e9ef;
   --color-muted: #8b94a7;
   --color-accent: #7c9cff;
+  --color-accent-2: #ff6bcb;
+  --color-accent-3: #35e0c6;
+  --gradient-brand: linear-gradient(135deg, #7c9cff, #ff6bcb);
+  --glow-accent: 0 0 60px rgba(124, 156, 255, 0.25);
 }
 
 :root[data-theme='light'] {
-  --color-bg: #fafafa;
-  --color-bg-translucent: rgba(250, 250, 250, 0.85);
+  --color-bg: #fbfaff;
+  --color-bg-translucent: rgba(251, 250, 255, 0.85);
   --color-surface: #ffffff;
-  --color-bg-hover: #f0f1f4;
+  --color-bg-hover: #f0f1f9;
   --color-border: #e3e5ea;
   --color-text: #1b1f27;
   --color-muted: #666d7c;
   --color-accent: #3355dd;
+  --color-accent-2: #d6269c;
+  --color-accent-3: #0f9d85;
+  --gradient-brand: linear-gradient(135deg, #3355dd, #d6269c);
+  --glow-accent: 0 0 60px rgba(51, 85, 221, 0.12);
 }
 
 * {
@@ -56,31 +64,53 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.6rem 1.1rem;
+  padding: 0.65rem 1.2rem;
   border-radius: var(--radius-md);
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .btn:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-primary {
-  background: var(--color-accent);
+  background: var(--gradient-brand);
   color: #fff;
+  box-shadow: 0 6px 20px -4px rgba(124, 156, 255, 0.5);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 26px -4px rgba(124, 156, 255, 0.65);
 }
 
 .btn-secondary {
   background: var(--color-surface);
   color: var(--color-text);
   border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+::selection {
+  background: var(--color-accent-2);
+  color: #fff;
 }

@@ -77,6 +77,12 @@
   }
 }
 
+.skill-group:nth-child(1) .tag-list li { border-color: rgba(124, 156, 255, 0.35); color: var(--color-accent); }
+.skill-group:nth-child(2) .tag-list li { border-color: rgba(255, 107, 203, 0.35); color: var(--color-accent-2); }
+.skill-group:nth-child(3) .tag-list li { border-color: rgba(53, 224, 198, 0.35); color: var(--color-accent-3); }
+.skill-group:nth-child(4) .tag-list li { border-color: rgba(124, 156, 255, 0.35); color: var(--color-accent); }
+.skill-group:nth-child(5) .tag-list li { border-color: rgba(255, 107, 203, 0.35); color: var(--color-accent-2); }
+
 .timeline {
   list-style: none;
   margin: 0;
@@ -96,7 +102,8 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: var(--gradient-brand);
+  box-shadow: 0 0 0 4px rgba(124, 156, 255, 0.15);
 }
 
 .timeline-role {

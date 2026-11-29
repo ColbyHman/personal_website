@@ -1,6 +1,10 @@
 <section class="hero">
+  <div class="hero-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+  </div>
   <p class="eyebrow">Hi, I'm</p>
-  <h1>Colby Hillman</h1>
+  <h1><span class="gradient-text">Colby Hillman</span></h1>
   <p class="subtitle">Senior Software Engineer, DevOps &middot; Builder of self-hosted things</p>
   <p class="hero-copy">
     I'm a software engineer who likes owning the full stack, from the UI down to the box it
@@ -19,12 +23,13 @@
   <div class="card-grid">
     @for (project of projects; track project.id) {
       <a class="project-card" [routerLink]="['/projects', project.id]">
+        <span class="card-accent-bar"></span>
         <h3>{{ project.title }}</h3>
         <p>{{ project.tagline }}</p>
         @if (project.technologies?.length) {
           <div class="card-tags">
-            @for (tech of project.technologies!.slice(0, 3); track tech) {
-              <span>{{ tech }}</span>
+            @for (tech of project.technologies!.slice(0, 3); track tech; let i = $index) {
+              <span [class]="'tag-c' + (i % 3)">{{ tech }}</span>
             }
           </div>
         }
@@ -37,7 +42,8 @@
   <h2>Fun Stuff</h2>
   <div class="card-grid">
     @for (project of funStuff; track project.id) {
-      <a class="project-card" [routerLink]="['/fun-stuff', project.id]">
+      <a class="project-card fun" [routerLink]="['/fun-stuff', project.id]">
+        <span class="card-accent-bar"></span>
         <h3>{{ project.title }}</h3>
         <p>{{ project.tagline }}</p>
       </a>
