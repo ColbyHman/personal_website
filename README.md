@@ -9,8 +9,8 @@ self-hosting (see `Dockerfile`).
 
 Design system: CSS custom properties in `src/styles.scss`, with a
 light/dark theme toggle persisted to `localStorage` (`ThemeService`).
-Projects and Fun Stuff content live in `src/app/services/project.service.ts`
-— edit that file to add/update/remove entries, both pages read from it.
+Projects and Fun Stuff content live in `src/app/services/project.service.ts`.
+Edit that file to add/update/remove entries; both pages read from it.
 
 ## Development server
 

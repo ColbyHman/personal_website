@@ -11,9 +11,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 export class AboutComponent {
   readonly skillGroups = [
     { label: 'Languages', skills: ['Python', 'TypeScript/JavaScript', 'Go', 'Java', 'C#', 'HTML/CSS'] },
-    { label: 'Web', skills: ['Angular', 'React', 'Node.js', 'Vue.js'] },
-    { label: 'Data', skills: ['PostgreSQL', 'MongoDB', 'DynamoDB'] },
-    { label: 'Infra', skills: ['Docker', 'Kubernetes', 'Vagrant'] },
+    { label: 'Web', skills: ['Angular', 'React', 'Next.js', 'Node.js', 'Vue.js'] },
+    { label: 'Data', skills: ['PostgreSQL', 'MongoDB', 'DynamoDB', 'SQLite'] },
+    { label: 'Infra', skills: ['Docker', 'Kubernetes'] },
     { label: 'Cloud', skills: ['AWS', 'Azure DevOps'] },
   ];
 

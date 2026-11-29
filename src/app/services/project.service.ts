@@ -22,7 +22,7 @@ export class ProjectService {
       title: 'Conduit',
       tagline: 'A generic job-processing conduit for LLM-driven workers.',
       description:
-        "Conduit is a workflow ecosystem that accepts structured jobs and routes them to workers for processing. Like its namesake, it doesn't care what runs through it \u2014 any job shape that fits the contract is accepted, processed, and tracked. It grew out of homelab-hub, where it now powers async, LLM-driven job processing across multiple internal domains with real-time progress streamed back over SSE.",
+        "Conduit is a workflow ecosystem that accepts structured jobs and routes them to workers for processing. Like its namesake, it doesn't care what runs through it: any job shape that fits the contract is accepted, processed, and tracked. It grew out of homelab-hub, where it now powers async, LLM-driven job processing across multiple internal domains with real-time progress streamed back over SSE.",
       technologies: ['Go', 'PostgreSQL', 'Next.js', 'Server-Sent Events'],
       category: 'project',
     },
@@ -39,8 +39,8 @@ export class ProjectService {
       title: 'Mirrulations',
       tagline: 'A backup of regulations.gov!',
       description:
-        'This was my senior Capstone class project where we were tasked with downloading all of the documents from regulations.gov \u2014 an undertaking that is much more difficult than it sounded. We utilized Python for our frontend and backend: Flask served our web interface, and we built Python "workers" to download documents within the limited number of API calls allotted per key.',
-      technologies: ['Python', 'Flask', 'Jenkins', 'Vagrant'],
+        'This was my senior Capstone class project where we were tasked with downloading all of the documents from regulations.gov, an undertaking that is much more difficult than it sounded. We utilized Python for our frontend and backend: Flask served our web interface, and we built Python "workers" to download documents within the limited number of API calls allotted per key.',
+      technologies: ['Python', 'Flask', 'Jenkins'],
       url: 'http://capstone.cs.moravian.edu/',
       category: 'project',
     },
